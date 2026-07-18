@@ -209,6 +209,13 @@ tempCodeRunnerFile.py
 # PyPI configuration file
 .pypirc
 
+# Node / Vite
+node_modules/
+frontend/dist/
+backend/uploads/*
+!backend/uploads/.gitkeep
+npm-debug.log*
+
 # Marimo
 marimo/_static/
 marimo/_lsp/

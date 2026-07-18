@@ -1,0 +1,60 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Manrope", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; min-width: 320px; background: #f8fafc; color: #334155; font-family: var(--font-sans); }
+  button, a, input, textarea { outline-offset: 2px; }
+  button:not(:disabled), [role="button"], a { cursor: pointer; }
+  button:disabled { cursor: not-allowed; opacity: .65; }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-2 focus:outline-indigo-500 disabled:hover:bg-indigo-600;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-slate-300 hover:bg-slate-50;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-100;
+  }
+  .btn-success-sm {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-lg bg-emerald-50 px-3 py-2 text-xs font-semibold text-emerald-700 transition hover:bg-emerald-100;
+  }
+  .btn-danger-sm {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-lg bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-700 transition hover:bg-rose-100;
+  }
+  .btn-secondary-sm {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50;
+  }
+  .icon-btn {
+    @apply inline-grid size-10 shrink-0 place-items-center rounded-xl border border-slate-200 bg-white text-slate-600 transition hover:bg-slate-50 hover:text-slate-950;
+  }
+  .input {
+    @apply mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:ring-3 focus:ring-indigo-100;
+  }
+  .label { @apply text-sm font-semibold text-slate-700; }
+  .card { @apply rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6; }
+  .card-header { @apply mb-4 flex items-start justify-between gap-4 border-b border-slate-100 pb-4; }
+  .page-title { @apply mt-1 font-display text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl; }
+  .eyebrow { @apply text-xs font-bold uppercase tracking-[0.16em] text-indigo-600; }
+  .section-title { @apply font-display text-lg font-bold text-slate-950; }
+  .section-subtitle { @apply mt-1 text-sm text-slate-500; }
+  .text-link { @apply inline-flex items-center gap-1 whitespace-nowrap text-sm font-semibold text-indigo-700 hover:text-indigo-900; }
+  .badge { @apply inline-flex items-center rounded-full border px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide; }
+  .icon-tile { @apply grid size-12 shrink-0 place-items-center rounded-2xl; }
+  .tone-indigo { @apply bg-indigo-50 text-indigo-700; }
+  .tone-emerald { @apply bg-emerald-50 text-emerald-700; }
+  .tone-amber { @apply bg-amber-50 text-amber-700; }
+  .tone-violet { @apply bg-violet-50 text-violet-700; }
+  .alert-error { @apply rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700; }
+  .alert-success { @apply rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700; }
+  .loader { @apply size-9 animate-spin rounded-full border-4 border-indigo-100 border-t-indigo-600; }
+}
